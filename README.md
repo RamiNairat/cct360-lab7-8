@@ -1,5 +1,8 @@
-# Starter files
+# CCT360 Lab 7 & 8: Campus Cafe
 
+- `practice.html`: Part A warm-up (js/practice.js)
+- `index.html`: Campus Cafe menu, Parts B and C (js/data.js, js/main.js)
 
-1. Open the folder in VS Code and use Live Server on `index.html`.
-2. Write JavaScript in `js/data.js`, `js/main.js` (index.html).
+Open with Live Server (or the GitHub Pages link). Opening the files directly with file:// blocks the Bootstrap module script.
+
+Live site: ADD LINK
