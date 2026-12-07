@@ -5,4 +5,4 @@
 
 Open with Live Server (or the GitHub Pages link). Opening the files directly with file:// blocks the Bootstrap module script.
 
-Live site: ADD LINK
+Live site: https://raminairat.github.io/cct360-lab7-8/
