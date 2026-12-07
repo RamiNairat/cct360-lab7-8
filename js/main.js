@@ -1,15 +1,13 @@
-// Lab 7 & 8: Campus Cafe page (index.html).
-// AI use: I used Claude to draft this code and the other JS files, then read
-// through every line, tested each feature in the browser and the Console,
-// and can explain how each part works.
+// Lab 7 & 8: Campus Cafe page
+// AI use: Claude helped draft the JS, I tested and reviewed every line
 
-// PART B: CHANGE THE PAGE
+// Part B
 
-// Set the page heading with textContent.
+// Set the heading
 const pageTitle = document.querySelector("#pageTitle");
 pageTitle.textContent = "UTM Campus Cafe";
 
-// Hide note button: toggles d-none on #note, its own text, and aria-expanded.
+// Show/hide the note
 const note = document.querySelector("#note");
 const noteBtn = document.querySelector("#noteBtn");
 
@@ -19,7 +17,7 @@ noteBtn.addEventListener("click", () => {
   noteBtn.setAttribute("aria-expanded", String(!isHidden));
 });
 
-// Dark mode button: switches data-bs-theme on <html>, its text, and aria-pressed.
+// Toggle dark mode
 const html = document.documentElement;
 const themeBtn = document.querySelector("#themeBtn");
 
@@ -31,13 +29,13 @@ themeBtn.addEventListener("click", () => {
   themeBtn.setAttribute("aria-pressed", String(newTheme === "dark"));
 });
 
-// PART C: CARDS FROM THE ARRAY
+// Part C
 
 const tourList = document.querySelector("#tourList");
 const savedCount = document.querySelector("#savedCount");
 const count = document.querySelector("#count");
 
-// Returns a price label: "Free" for 0, "Under $5" below 5, otherwise "$" and the price.
+// Price text for a card
 function priceLabel(price) {
   if (price === 0) {
     return "Free";
@@ -47,7 +45,7 @@ function priceLabel(price) {
   return `$${price}`;
 }
 
-// Returns the HTML for one menu card.
+// HTML for one card
 function cardHTML(item) {
   return `
     <div class="col-12 col-md-6 col-lg-4">
@@ -63,19 +61,19 @@ function cardHTML(item) {
   `;
 }
 
-// Draws every item as a card into #tourList with map and join.
+// Draw all cards
 function renderCards(list) {
   tourList.innerHTML = list.map(cardHTML).join("");
   count.textContent = `Showing ${list.length} items.`;
 }
 
-// Counts the saved buttons and shows the number in #savedCount.
+// Update saved count
 function updateSavedCount() {
   const total = tourList.querySelectorAll(".save-btn.is-saved").length;
   savedCount.textContent = total;
 }
 
-// One listener on #tourList handles every Save button.
+// Save buttons (one listener)
 tourList.addEventListener("click", (event) => {
   const button = event.target.closest(".save-btn");
   if (!button) {
